@@ -489,6 +489,17 @@
               </ul>
           </li>
           <li>
+            <a href="#languages" class="toc-h1 toc-link" data-title="Languages">Languages</a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#language-description" class="toc-h2 toc-link" data-title="Language Description">Language Description</a>
+                  </li>
+                  <li>
+                    <a href="#view-all-languages" class="toc-h2 toc-link" data-title="View All Languages">View All Languages</a>
+                  </li>
+              </ul>
+          </li>
+          <li>
             <a href="#learnlists" class="toc-h1 toc-link" data-title="Learnlists">Learnlists</a>
               <ul class="toc-list-h2">
                   <li>
@@ -505,6 +516,20 @@
                   </li>
                   <li>
                     <a href="#learnlist-users-progress" class="toc-h2 toc-link" data-title="Learnlist Users Progress">Learnlist Users Progress</a>
+                  </li>
+              </ul>
+          </li>
+          <li>
+            <a href="#roles" class="toc-h1 toc-link" data-title="Roles">Roles</a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#role-description" class="toc-h2 toc-link" data-title="Role Description">Role Description</a>
+                  </li>
+                  <li>
+                    <a href="#view-all-roles" class="toc-h2 toc-link" data-title="View All Roles">View All Roles</a>
+                  </li>
+                  <li>
+                    <a href="#view-all-owner-roles" class="toc-h2 toc-link" data-title="View All Owner Roles">View All Owner Roles</a>
                   </li>
               </ul>
           </li>
@@ -4827,6 +4852,99 @@ curl <span class="nt">--location</span> <span class="nt">--request</span> POST <
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
     </span><span class="nl">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Not found"</span><span class="w">
 </span><span class="p">}</span><span class="w">
+</span></code></pre></div><h1 id='languages'>Languages</h1><h2 id='language-description'>Language Description</h2>
+<p>The languages Learn Amp is available in. Use a language&#39;s <code>value</code> wherever the API accepts a locale, for example a user&#39;s <code>language</code>.</p>
+<h2 id='view-all-languages'>View All Languages</h2>
+<blockquote>
+<p>View all available languages:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">--location</span> <span class="nt">--request</span> GET <span class="s1">'https://{API_BASE_URL}/v1/languages'</span> <span class="se">\</span>
+<span class="nt">--header</span> <span class="s1">'Authorization: Bearer YOUR-ACCESS-TOKEN'</span>
+</code></pre></div><div class="highlight"><pre class="highlight ruby tab-ruby"><code><span class="k">module</span> <span class="nn">Learnamp</span>
+  <span class="k">class</span> <span class="nc">Languages</span>
+    <span class="kp">include</span> <span class="no">HTTParty</span>
+    <span class="n">base_uri</span> <span class="s2">"</span><span class="si">#{</span><span class="no">ENV</span><span class="p">[</span><span class="s1">'API_BASE_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/v1"</span>
+
+    <span class="nb">attr_accessor</span> <span class="ss">:token</span>
+
+    <span class="k">def</span> <span class="nf">initialize</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+      <span class="vi">@token</span> <span class="o">=</span> <span class="n">token</span>
+    <span class="k">end</span>
+
+    <span class="k">def</span> <span class="nf">all</span><span class="p">(</span><span class="n">params</span> <span class="o">=</span> <span class="p">{})</span>
+      <span class="n">response</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">class</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s1">'/languages'</span><span class="p">,</span> <span class="p">{</span> <span class="ss">query: </span><span class="n">params</span><span class="p">,</span> <span class="ss">headers: </span><span class="n">headers</span> <span class="p">})</span>
+      <span class="n">response</span><span class="p">.</span><span class="nf">parsed_response</span>
+    <span class="k">end</span>
+
+    <span class="kp">private</span>
+
+    <span class="k">def</span> <span class="nf">headers</span>
+      <span class="p">{</span>
+        <span class="s1">'Authorization'</span> <span class="o">=&gt;</span> <span class="s2">"Bearer </span><span class="si">#{</span><span class="n">token</span><span class="si">}</span><span class="s2">"</span>
+      <span class="p">}</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="n">languages</span> <span class="o">=</span> <span class="no">Learnamp</span><span class="o">::</span><span class="no">Languages</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">token</span><span class="p">).</span><span class="nf">all</span>
+</code></pre></div>
+<p>View all languages</p>
+
+<p><code>GET https://{API_BASE_URL}/v1/languages</code></p>
+<h3 id='required-scope'>Required Scope</h3>
+<p>This endpoint requires the <code>languages:read</code> scope.</p>
+
+<p>Response will be paginated <a href="#pagination">see pagination</a>. Every language fits on the first page at the default page size.</p>
+<h3 id='response-fields'>Response Fields</h3>
+<table><thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>id</td>
+<td>Position of the language in the list</td>
+</tr>
+<tr>
+<td>value</td>
+<td>Locale code, e.g. <code>en</code>, <code>en-US</code>, <code>pt-BR</code></td>
+</tr>
+<tr>
+<td>sample</td>
+<td>Same as <code>value</code></td>
+</tr>
+<tr>
+<td>label</td>
+<td>Name of the language in English</td>
+</tr>
+</tbody></table>
+
+<blockquote>
+<p>200 OK - successful response (first three of the list):</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"languages"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"English (UK)"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en-US"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en-US"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"English (USA)"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"de"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"de"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"German"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
 </span></code></pre></div><h1 id='learnlists'>Learnlists</h1><h2 id='learnlist-description'>Learnlist Description</h2>
 <p>In Learn Amp, a Learnlist is a &#39;playlist&#39; of content. It can be structured, like a course with a specific sequence, or an unordered collection of learning items.</p>
 <h2 id='view-all-learnlists'>View All Learnlists</h2>
@@ -5129,6 +5247,198 @@ curl <span class="nt">--location</span> <span class="nt">--request</span> POST <
 </blockquote>
 <div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
     </span><span class="nl">"error"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Not found"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div><h1 id='roles'>Roles</h1><h2 id='role-description'>Role Description</h2>
+<p>Every user has one system role, which decides what they can do in Learn Amp. Use a role&#39;s <code>value</code> wherever the API accepts a role, for example a user&#39;s <code>role</code>.</p>
+
+<p>There are two lists, because who can assign a role depends on the role of the person assigning it:</p>
+
+<ul>
+<li><strong>View All Roles</strong> returns the roles an admin can assign.</li>
+<li><strong>View All Owner Roles</strong> returns the roles an owner can assign. That is the same list, plus <code>owner</code>.</li>
+</ul>
+
+<p>The <code>hr</code> role appears in both lists only when the company has the HR role enabled.</p>
+
+<p>Labels are in the company&#39;s default language.</p>
+<h2 id='view-all-roles'>View All Roles</h2>
+<blockquote>
+<p>View all roles an admin can assign:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">--location</span> <span class="nt">--request</span> GET <span class="s1">'https://{API_BASE_URL}/v1/roles'</span> <span class="se">\</span>
+<span class="nt">--header</span> <span class="s1">'Authorization: Bearer YOUR-ACCESS-TOKEN'</span>
+</code></pre></div><div class="highlight"><pre class="highlight ruby tab-ruby"><code><span class="k">module</span> <span class="nn">Learnamp</span>
+  <span class="k">class</span> <span class="nc">Roles</span>
+    <span class="kp">include</span> <span class="no">HTTParty</span>
+    <span class="n">base_uri</span> <span class="s2">"</span><span class="si">#{</span><span class="no">ENV</span><span class="p">[</span><span class="s1">'API_BASE_URL'</span><span class="p">]</span><span class="si">}</span><span class="s2">/v1"</span>
+
+    <span class="nb">attr_accessor</span> <span class="ss">:token</span>
+
+    <span class="k">def</span> <span class="nf">initialize</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+      <span class="vi">@token</span> <span class="o">=</span> <span class="n">token</span>
+    <span class="k">end</span>
+
+    <span class="k">def</span> <span class="nf">all</span><span class="p">(</span><span class="n">params</span> <span class="o">=</span> <span class="p">{})</span>
+      <span class="n">response</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">class</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s1">'/roles'</span><span class="p">,</span> <span class="p">{</span> <span class="ss">query: </span><span class="n">params</span><span class="p">,</span> <span class="ss">headers: </span><span class="n">headers</span> <span class="p">})</span>
+      <span class="n">response</span><span class="p">.</span><span class="nf">parsed_response</span>
+    <span class="k">end</span>
+
+    <span class="k">def</span> <span class="nf">owner</span><span class="p">(</span><span class="n">params</span> <span class="o">=</span> <span class="p">{})</span>
+      <span class="n">response</span> <span class="o">=</span> <span class="nb">self</span><span class="p">.</span><span class="nf">class</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s1">'/roles/owner'</span><span class="p">,</span> <span class="p">{</span> <span class="ss">query: </span><span class="n">params</span><span class="p">,</span> <span class="ss">headers: </span><span class="n">headers</span> <span class="p">})</span>
+      <span class="n">response</span><span class="p">.</span><span class="nf">parsed_response</span>
+    <span class="k">end</span>
+
+    <span class="kp">private</span>
+
+    <span class="k">def</span> <span class="nf">headers</span>
+      <span class="p">{</span>
+        <span class="s1">'Authorization'</span> <span class="o">=&gt;</span> <span class="s2">"Bearer </span><span class="si">#{</span><span class="n">token</span><span class="si">}</span><span class="s2">"</span>
+      <span class="p">}</span>
+    <span class="k">end</span>
+  <span class="k">end</span>
+<span class="k">end</span>
+
+<span class="n">roles</span> <span class="o">=</span> <span class="no">Learnamp</span><span class="o">::</span><span class="no">Roles</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">token</span><span class="p">).</span><span class="nf">all</span>
+</code></pre></div>
+<p>View all roles an admin can assign</p>
+
+<p><code>GET https://{API_BASE_URL}/v1/roles</code></p>
+<h3 id='required-scope'>Required Scope</h3>
+<p>This endpoint requires the <code>roles:read</code> scope.</p>
+
+<p>Response will be paginated <a href="#pagination">see pagination</a>. Every role fits on the first page at the default page size.</p>
+<h3 id='response-fields'>Response Fields</h3>
+<table><thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>id</td>
+<td>Role identifier</td>
+</tr>
+<tr>
+<td>value</td>
+<td>Role code, e.g. <code>viewer</code>, <code>admin</code></td>
+</tr>
+<tr>
+<td>sample</td>
+<td>Same as <code>value</code></td>
+</tr>
+<tr>
+<td>label</td>
+<td>Display name of the role</td>
+</tr>
+</tbody></table>
+
+<blockquote>
+<p>200 OK - successful response (company with the HR role enabled):</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"roles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"viewer"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"viewer"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Learner"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"curator"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"curator"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Curator"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reporter"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reporter"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reporter"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"learning_designer"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"learning_designer"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Learning Designer"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hr"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hr"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HR"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Admin"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div><h2 id='view-all-owner-roles'>View All Owner Roles</h2>
+<blockquote>
+<p>View all roles an owner can assign:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">--location</span> <span class="nt">--request</span> GET <span class="s1">'https://{API_BASE_URL}/v1/roles/owner'</span> <span class="se">\</span>
+<span class="nt">--header</span> <span class="s1">'Authorization: Bearer YOUR-ACCESS-TOKEN'</span>
+</code></pre></div><div class="highlight"><pre class="highlight ruby tab-ruby"><code><span class="n">owner_roles</span> <span class="o">=</span> <span class="no">Learnamp</span><span class="o">::</span><span class="no">Roles</span><span class="p">.</span><span class="nf">new</span><span class="p">(</span><span class="n">token</span><span class="p">).</span><span class="nf">owner</span>
+</code></pre></div>
+<p>View all roles an owner can assign</p>
+
+<p><code>GET https://{API_BASE_URL}/v1/roles/owner</code></p>
+<h3 id='required-scope-2'>Required Scope</h3>
+<p>This endpoint requires the <code>roles:read</code> scope.</p>
+
+<p>Response will be paginated <a href="#pagination">see pagination</a>. The fields are the same as in <a href="#view-all-roles">View All Roles</a>.</p>
+
+<blockquote>
+<p>200 OK - successful response (company with the HR role enabled):</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"roles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"viewer"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"viewer"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Learner"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"curator"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"curator"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Curator"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reporter"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reporter"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reporter"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"learning_designer"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"learning_designer"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Learning Designer"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hr"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hr"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HR"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Admin"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"owner"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"sample"</span><span class="p">:</span><span class="w"> </span><span class="s2">"owner"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Owner"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div><h1 id='surveys'>Surveys</h1><h2 id='survey-description'>Survey Description</h2>
 <p>In Learn Amp, a Survey is a set of questions sent to users to gather feedback. Each time a user is asked to complete a survey, a &quot;response&quot; (internally an attempt) is created. A response holds an answer for every question the user submitted.</p>
